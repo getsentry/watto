@@ -29,6 +29,10 @@ jobs:
 
       - run: cargo test --workspace --all-features
 
+      - name: Build documentation with the docs.rs configuration
+        if: matrix.rust == 'nightly'
+        run: cargo rustdoc --lib --all-features -- --cfg docsrs -Dwarnings
+
   weekly-audit:
     name: Audit
     runs-on: ubuntu-latest
