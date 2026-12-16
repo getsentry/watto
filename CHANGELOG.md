@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.1
+
+### Documentation 📚
+
+- (docsrs) Fix build of watto docs on docsrs by @Dav1dde in [#29](https://github.com/getsentry/watto/pull/29)
+
+### Internal Changes 🔧
+
+- (deps) Bump hashbrown to 0.17 by @pcshrosbree in [#25](https://github.com/getsentry/watto/pull/25)
+- (release) Bump craft to 3.9.0 and update config by @BYK with @sentry-junior in [#26](https://github.com/getsentry/watto/pull/26)
+- Bump cargo-llvm-cov to 0.9.2 for Rust 1.100 by @tobias-wilfert in [#28](https://github.com/getsentry/watto/pull/28)
+- Bump action-enforce-license-compliance for Sentry CLI v4 by @BYK with @sentry-junior in [#27](https://github.com/getsentry/watto/pull/27)
+
 ## 0.3.0
 
 ### Bug Fixes 🐛
