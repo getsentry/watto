@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.2
+
+### New Features ✨
+
+- (watto) Expose Writer position by @Dav1dde in [#31](https://github.com/getsentry/watto/pull/31)
+
+### Bug Fixes 🐛
+
+- (writer) Handle short writes in Writer::align_to by @vjeranc and @codex in [#30](https://github.com/getsentry/watto/pull/30)
+
 ## 0.3.1
 
 ### Documentation 📚
