@@ -97,7 +97,7 @@ fn test_align_to() {
 
 #[cfg(feature = "writer")]
 mod writer_tests {
-    use std::io::Write;
+    use std::io::{self, Write};
 
     use super::*;
 
@@ -116,7 +116,7 @@ mod writer_tests {
         ];
         writer.write_all(nums.as_bytes()).unwrap();
 
-        writer.align_to(32).unwrap();
+        assert_eq!(writer.align_to(32).unwrap(), 20);
 
         let buffer = writer.into_inner();
 
@@ -127,6 +127,38 @@ mod writer_tests {
                 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0
             ]
         )
+    }
+
+    #[test]
+    fn test_align_to_short_writes() {
+        struct ShortWriter(Vec<u8>);
+
+        impl Write for ShortWriter {
+            fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+                self.0.write(&buf[..buf.len().min(8)])
+            }
+
+            fn flush(&mut self) -> io::Result<()> {
+                Ok(())
+            }
+        }
+
+        let mut writer = watto::Writer::new(ShortWriter(Vec::new()));
+        writer.write_all(&[1]).unwrap();
+
+        assert_eq!(writer.align_to(256).unwrap(), 255);
+        assert_eq!(writer.align_to(256).unwrap(), 0);
+        assert_eq!(writer.into_inner().0.len(), 256);
+    }
+
+    #[test]
+    fn test_align_to_write_zero() {
+        let mut buffer = [0; 24];
+        let mut writer = watto::Writer::new(&mut buffer[..]);
+        writer.write_all(&[1; 16]).unwrap();
+
+        let err = writer.align_to(32).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::WriteZero);
     }
 }
 

@@ -24,8 +24,8 @@ impl<W: Write> Writer<W> {
         self.inner
     }
 
-    /// Explicitly aligns the output buffer to `align` bytes by writing the
-    /// necessary amount of padding bytes.
+    /// Aligns the output buffer to `align` bytes and returns the number of
+    /// padding bytes written.
     pub fn align_to(&mut self, align: usize) -> Result<usize> {
         if !align.is_power_of_two() {
             panic!("aligned_to: align is not a power-of-two");
@@ -37,10 +37,11 @@ impl<W: Write> Writer<W> {
         let len = if len == 0 { return Ok(0) } else { align - len };
 
         for _ in 0..(len / PADDING_BYTES.len()) {
-            let _ = self.write(PADDING_BYTES)?;
+            self.write_all(PADDING_BYTES)?;
         }
 
-        self.write(&PADDING_BYTES[0..len % PADDING_BYTES.len()])
+        self.write_all(&PADDING_BYTES[..len % PADDING_BYTES.len()])?;
+        Ok(len)
     }
 
     /// Explicitly aligns the output buffer to the alignment of `T` by writing the
