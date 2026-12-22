@@ -19,6 +19,16 @@ impl<W: Write> Writer<W> {
         }
     }
 
+    /// Returns the current position of this writer.
+    ///
+    /// The position of a [`Writer`] always starts at 0 and is independent of the
+    /// underlying [`Write`] type.
+    ///
+    /// The position is incremented with every byte written.
+    pub fn position(&self) -> usize {
+        self.pos
+    }
+
     /// Unwraps [`Writer`] into the inner [`Write`].
     pub fn into_inner(self) -> W {
         self.inner
