@@ -36,10 +36,19 @@ jobs:
   weekly-audit:
     name: Audit
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
-
-      - uses: actions-rs/audit-check@24a24e9d5c8179709dd1ad4d7ba661572de756e6 # v1
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked --version 0.23.0
+
+      # Audit the newest compatible versions, so only advisories that need more than
+      # `cargo update` are reported.
+      - run: cargo generate-lockfile
+
+      - run: cargo audit
